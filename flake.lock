@@ -7,11 +7,11 @@
         ]
       },
       "locked": {
-        "path": "./atlcli",
+        "path": "./programs/atlcli",
         "type": "path"
       },
       "original": {
-        "path": "./atlcli",
+        "path": "./programs/atlcli",
         "type": "path"
       },
       "parent": []
@@ -34,6 +34,22 @@
         "type": "github"
       }
     },
+    "google-calendar-tui": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "path": "./programs/google-calendar-tui",
+        "type": "path"
+      },
+      "original": {
+        "path": "./programs/google-calendar-tui",
+        "type": "path"
+      },
+      "parent": []
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -41,11 +57,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1792085665,
-        "narHash": "sha256-X9iN67cdW9KqLuvbyyr9rdF4Zssk1uFHh1UC/GZH08s=",
+        "lastModified": 1797138132,
+        "narHash": "sha256-Pxvay1c8AFqkWxksNkV3MF1vt8HlNSbP+hqBeVnub4U=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "54ad640b81c5e9a32db1a29e7561fda628601117",
+        "rev": "e07373d2912055ee814b53067971ab098ac153d6",
         "type": "github"
       },
       "original": {
@@ -61,11 +77,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1786845137,
-        "narHash": "sha256-oQFip+v0luP8NIxJzmiW4Wu8bILsbFWom5l0zonl8hQ=",
+        "lastModified": 1797252359,
+        "narHash": "sha256-22TZjBtGy9roGhrz1kd/8Q8opk70P/y2jgX/uFmaJ30=",
         "owner": "nix-darwin",
         "repo": "nix-darwin",
-        "rev": "4cff07de74b50e64bdd68cd4e722ab5b6b35ee48",
+        "rev": "d49c4bc6b6e59b49a0096e8b3c53346c9d9af18a",
         "type": "github"
       },
       "original": {
@@ -82,11 +98,11 @@
         "nvchad-starter": "nvchad-starter"
       },
       "locked": {
-        "lastModified": 1791945107,
-        "narHash": "sha256-ZEMXEqJaWtoXIp1n4nuTbFOLYoGpCPYh7d8GLlejJvo=",
+        "lastModified": 1797204177,
+        "narHash": "sha256-CHsAbATk9ilEc49NdgySnQsXT7ZEa6bEMnuBhohltCU=",
         "owner": "nix-community",
         "repo": "nix4nvchad",
-        "rev": "0533bf152eeb783e80819392a1725b6eac96c7f0",
+        "rev": "45380ccc28f94b350dc83820ba67cc04d73bcc94",
         "type": "github"
       },
       "original": {
@@ -97,16 +113,15 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1791956154,
-        "narHash": "sha256-jBYGPi4udQ9uo4KQp9m2J0546nJVQitG15gvZSaVVAs=",
-        "owner": "NixOS",
+        "lastModified": 1797259350,
+        "narHash": "sha256-iSKisHlYnGWJflkK4fGzwKOCaYxV3kQhiM3WdI3W47c=",
+        "owner": "landreussi",
         "repo": "nixpkgs",
-        "rev": "55bfb4d7437bd4e09ab7cba58a43bd68eb310044",
+        "rev": "8d89b53c2449e9ef2c540054c7a3ae1ac69ea6a3",
         "type": "github"
       },
       "original": {
-        "owner": "NixOS",
-        "ref": "nixos-unstable",
+        "owner": "landreussi",
         "repo": "nixpkgs",
         "type": "github"
       }
@@ -131,6 +146,7 @@
     "root": {
       "inputs": {
         "atlcli": "atlcli",
+        "google-calendar-tui": "google-calendar-tui",
         "home-manager": "home-manager",
         "nix-darwin": "nix-darwin",
         "nix4nvchad": "nix4nvchad",
@@ -146,11 +162,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1792403582,
-        "narHash": "sha256-agYSmdwY8gXehMapB50g6dgs4KgombxGrbyMahYjVZk=",
+        "lastModified": 1797166074,
+        "narHash": "sha256-diwib6OgKinfcW5B4F8Z3o6fT4hhJQROxVdYKBXtWnc=",
         "owner": "gammons",
         "repo": "slk",
-        "rev": "07bdfab0549b5717a2e39347d3e7e881849bb8c9",
+        "rev": "a1882b6dfddbf89bfc843fd9003feee81e4bad3d",
         "type": "github"
       },
       "original": {

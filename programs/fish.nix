@@ -25,32 +25,27 @@
     claudio = "ANTHROPIC_BASE_URL=http://127.0.0.1:8001 ANTHROPIC_MODEL=unsloth/Qwen3.5-9B-GGUF claude --strict-mcp-config --mcp-config ~/.claude/no-mcp.json";
   };
   functions = {
-    nix = {
-      argumentNames = "cmd";
-      description = "Override Nix commands";
-      body = ''
-        if test $cmd = "develop"
-          command nix develop --command fish
-        else
-          command nix $argv
-        end
-      '';
-    };
     workon = {
-      argumentNames = "project";
-      description = "Go to the given project";
+      argumentNames = ["project" "flake"];
+      description = "Go to the given project, optionally entering the dev shell from the given nix file";
       body = ''
         set --local prev_dir (pwd)
         set --local projects_dirs ~/projects
         for proj_dir in $projects_dirs
           if test -d $proj_dir/$project
             set --local project_dir $proj_dir/$project
+            if test -n "$flake"; and not test -f $project_dir/$flake
+              echo "File $flake not found in $project_dir"
+              return 1
+            end
             cd $project_dir
             if test -d ~/.pyenv/version/$project
               pyenv activate $project
             end
-            if test -f $project_dir/flake.nix
-              nix develop
+            if test -n "$flake"
+              command nix develop -f $project_dir/$flake -c fish
+            else if test -f $project_dir/flake.nix
+              command nix develop -c fish
             else if test -f $project_dir/shell.nix
               nix-shell
             end
@@ -84,42 +79,6 @@
         end
 
         scrcpy --tcpip=$target $argv[2..] &
-      '';
-    };
-    games = {
-      description = "Pick an installed Steam game with fzf and launch it";
-      body = ''
-        set --local libraries $HOME/.local/share/Steam/steamapps
-        set --local vdf $libraries/libraryfolders.vdf
-        if test -f $vdf
-          for path in (string match --regex --groups-only '^\s*"path"\s+"(.*)"$' < $vdf)
-            if test -d $path/steamapps; and not contains $path/steamapps $libraries
-              set --append libraries $path/steamapps
-            end
-          end
-        end
-
-        set --local manifests
-        for library in $libraries
-          set --append manifests $library/appmanifest_*.acf
-        end
-        if test (count $manifests) -eq 0
-          echo "No installed Steam games found" >&2
-          return 1
-        end
-
-        set --local game (awk -F'"' '
-          FNR == 1 { named = 0 }
-          $2 == "appid" { appid = $4 }
-          $2 == "name" && !named { print $4 "\t" appid; named = 1 }
-        ' $manifests | sort --ignore-case | fzf --delimiter=\t --with-nth=1)
-
-        test -z "$game"; and return 0
-
-        # setsid detaches the game from this shell's process group, so it
-        # survives the terminal closing when the picker is a dmenu popup.
-        ${pkgs.util-linux}/bin/setsid steam -silent -applaunch (string split --fields 2 \t $game) >/dev/null 2>&1 &
-        disown
       '';
     };
   };

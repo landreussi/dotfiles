@@ -2,7 +2,13 @@
   pkgs,
   lib,
   ...
-}: {
+}: let
+  clipboardCopy =
+    if pkgs.stdenv.hostPlatform.isDarwin
+    then "pbcopy"
+    else "${lib.getExe pkgs.xclip} -selection clipboard";
+  blameLine = "git blame -L %{cursor_line},%{cursor_line} %{buffer_name}";
+in {
   enable = true;
   settings = {
     theme = "varua";
@@ -39,6 +45,8 @@
     keys.normal = {
       Z = {Z = ":bc";};
       tab = "rotate_view";
+      C-b = ":sh ${blameLine}";
+      C-c = ":sh ${blameLine} | awk '{print $1}' | ${clipboardCopy}";
       ";" = {
         f = "file_picker";
         b = "buffer_picker";
@@ -53,7 +61,11 @@
   languages.language-server.rust-analyzer.config = {
     assist.emitMustUse = true;
     cargo.features = "all";
-    check.command = "clippy";
+    # Flycheck only the package of the saved file (-p) instead of --workspace.
+    check = {
+      command = "clippy";
+      workspace = false;
+    };
     checkOnSave = true;
     completion = {
       limit = 20;

@@ -4,5 +4,8 @@
   enableFishIntegration = true;
   enableExtraSocket = true;
   grabKeyboardAndMouse = false;
-  pinentry = {package = pkgs.pinentry-curses;};
+  # Qt, not curses: curses draws on the tty gpg-agent last saw, so anything
+  # without one (rust-analyzer, Claude's shells) gets
+  # "agent refused operation" instead of a prompt.
+  pinentry = {package = pkgs.pinentry-qt;};
 }
