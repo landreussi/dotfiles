@@ -26,6 +26,7 @@ super @ {pkgs, ...}: {
         glow
         nchat
         slk
+        sharex
         atlcli
         tree
         wget

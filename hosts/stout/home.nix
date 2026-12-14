@@ -45,6 +45,7 @@ in {
         concord-tui
         nchat
         slk
+        sharex
         atlcli
         kdePackages.dolphin
         # google-calendar-tui reads GNOME Online Accounts by default, which i3
